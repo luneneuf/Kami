@@ -13,7 +13,30 @@
     font-style: normal;
     font-display: swap;
   }
-  
+  /* Korean body font — Pretendard. CDN-only (not bundled, per skill size policy);
+     falls back to system Apple SD Gothic Neo / Malgun Gothic when offline. */
+  @font-face {
+    font-family: "Pretendard";
+    src: url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Pretendard";
+    src: url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Pretendard";
+    src: url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
 
   :root {
     --parchment:    #f5f4ed;
@@ -58,9 +81,9 @@
   }
 
   html[lang="ko"] {
-    --serif: "Nanum Myeongjo", AppleMyungjo, "Noto Serif CJK KR", "Source Han Serif K", "Source Han Serif KR", Georgia, serif;
+    /* Pretendard (sans) — 한글·라틴·숫자 통합. tnum 지원으로 표 숫자 정렬 */
+    --serif: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
     --sans: var(--serif);
-    --olive: #4d4c48;
   }
 
   /* Language switcher */
@@ -202,7 +225,7 @@
   }
   html[lang="zh-CN"] body { letter-spacing: 0.35px; }
   html[lang="zh-Hant"] body { letter-spacing: 0.35px; }
-  html[lang="ko"] body { letter-spacing: 0; }
+  html[lang="ko"] body { letter-spacing: 0; line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; }
   html[lang="en"] body { letter-spacing: 0; }
   html[lang="ja"] body { letter-spacing: 0.02em; }
   html[lang="en"] .section-title { letter-spacing: -0.3px; }

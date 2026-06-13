@@ -119,6 +119,11 @@ font-family: "YuMincho", "Yu Mincho",
              "TsangerJinKai02",
              Georgia, serif;
 
+/* Korean — Pretendard (sans; 한글·라틴·숫자 통합, tnum 지원) */
+font-family: "Pretendard", "Apple SD Gothic Neo",
+             "Malgun Gothic", "Noto Sans KR",
+             sans-serif;
+
 /* Mono, with CJK fallback for comments and labels */
 font-family: "JetBrains Mono", "SF Mono", "Fira Code",
              Consolas, Monaco,
@@ -127,6 +132,8 @@ font-family: "JetBrains Mono", "SF Mono", "Fira Code",
 ```
 
 Any font-family that may render Chinese or Japanese must include a CJK fallback, including `@page` footer text, `pre`, `code`, and SVG labels. A pure mono stack can render missing glyph boxes in WeasyPrint.
+
+Korean uses **Pretendard** (sans), loaded via jsDelivr `@font-face` (not bundled, per skill size policy). When offline, it falls back to system **Apple SD Gothic Neo** / **Malgun Gothic**. Pretendard is sans, not serif — so the Korean `--olive` darkening (used for thin Mincho/Myeongjo strokes) is dropped.
 
 ### Size scale (pt for print A4, px for screen)
 
@@ -173,9 +180,10 @@ Print documents are **tighter** than English web body. English web typically run
 | Reading body | 1.50-1.55 | Long-doc chapters, letters |
 | Label / caption | 1.30-1.40 | Small labels, multi-line metadata |
 | CJK screen body | 1.55-1.65 | 中日文 serif 在 slide scale (27-33px) 下比 print x1.33 更需松行高 |
+| Korean reading body | 1.6 | 한글은 네모틀 균일 폭·낮은 베이스라인으로 라틴보다 행간이 더 필요(KRDS 최소 1.5, 권장 1.6). 영문 print 기준 적용 불가. `html[lang="ko"] body`에 적용 |
 
 **Forbidden**:
-- 1.60+ - loose feel, web rhythm, not print
+- 1.60+ - loose feel, web rhythm, not print (**except Korean reading body — Korean needs ≥1.6; see row above**)
 - 1.00-1.05 - lines collide except at extreme display sizes
 
 ### Letter-spacing
@@ -188,6 +196,18 @@ Print documents are **tighter** than English web body. English web typically run
 - Small labels (< 10pt): +0.2 to +0.5pt for readability
 - All-caps overlines: +0.5 to +1pt mandatory
 - **Slide-specific**: print tracking x0.5 at slide scale. Eyebrow max 3px (not 8px), display titles -0.5pt. Large type at 40pt+ will look scattered at print tracking values
+
+### Korean (한국어) — first-class profile
+
+Korean was historically a best-effort CJK path. These rules promote it to first-class (source: doc-to-html editorial research — KRDS, WCAG, Pretendard docs):
+
+- **Font**: **Pretendard** (sans) for body and headings — unifies Hangul + Latin + digits, supports `tabular-nums`. CDN `@font-face` + system fallback (Apple SD Gothic Neo / Malgun Gothic). Replaces the Mincho/Myeongjo serif default.
+- **Line-height**: reading body **1.6** (long-doc, letter); dense docs (resume, one-pager, portfolio) keep 1.42–1.45. The general "Forbidden 1.6+" does **not** apply to Korean reading body — 네모틀 균일 폭·낮은 베이스라인 때문에 라틴보다 행간이 더 필요.
+- **letter-spacing 0** — Pretendard is pre-spaced; no density compensation (unlike TsangerJinKai).
+- **word-break: keep-all** + `overflow-wrap: break-word` on `html, body` — break by 어절(word), never mid-syllable. Critical for justified Korean.
+- **Line length**: A4 text column ≈ 40–55 Korean chars (KRDS reading range) — handled by standard A4 margins, no extra constraint needed.
+- **Numbers/tables**: `tabular-nums` (Pretendard supports tnum) — same as the global digit rule (anti-patterns #33).
+- **Secondary text contrast**: `--stone #6b6a64` / `--olive` already clear WCAG AA on parchment (darker than the #767676 floor) — no change needed.
 
 ---
 
